@@ -1,0 +1,9 @@
+_build/
+target/
+.mooncakes/
+.DS_Store
+/dist/
+/trace.json
+/output/
+.playwright-cli/
+node_modules/
