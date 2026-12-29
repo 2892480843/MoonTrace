@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; worker-src blob:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>MoonTrace · 构建分析</title>
+  <style>/* STYLE */</style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div class="brand">
+        <svg viewBox="0 0 40 36" width="37" height="34" aria-hidden="true" fill="currentColor">
+          <g transform="skewX(-16)">
+            <rect x="8" y="11" width="7.5" height="21" rx="3.75"/>
+            <rect x="19" y="3" width="7.5" height="29" rx="3.75"/>
+            <rect x="30" y="8" width="7.5" height="17" rx="3.75"/>
+          </g>
+        </svg>
+        MoonTrace
+      </div>
+      <nav aria-label="页面">
+        <button id="analysisTab" class="active" aria-current="page"><i data-icon="chart"></i>构建分析</button>
+        <button id="compareTab"><i data-icon="compare"></i>构建对比</button>
+      </nav>
+      <div class="tools">
+        <button id="guide" class="plain" aria-label="使用指南"><i data-icon="help"></i><span>使用指南</span></button>
+        <button id="upload" class="primary"><i data-icon="upload"></i>导入文件</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="heading">
+      <div class="chooser">
+        <button class="file-name" id="fileButton" data-menu="examples" aria-expanded="false" aria-label="切换构建记录">
+          <i data-icon="file"></i><strong id="fileName">构建记录</strong><i data-icon="down"></i>
+        </button>
+        <div class="dropdown" id="examples" hidden>
+          <button data-sample="atlas-build"><i data-icon="layers"></i>Atlas 并行构建示例</button>
+          <button data-sample="self-build"><i data-icon="timer"></i>MoonTrace 自身构建实测</button>
+          <button data-file="current"><i data-icon="folder"></i>打开本地文件</button>
+        </div>
+      </div>
+      <span class="tag" id="sourceTag">示例数据</span>
+      <div class="spacer"></div>
+      <div id="privacy"><i data-icon="shield"></i>仅在本地处理</div>
+      <div class="chooser">
+        <button class="outline" data-menu="export" id="save" aria-expanded="false"><i data-icon="download"></i>导出报告<i data-icon="down"></i></button>
+        <div class="dropdown right" id="export" hidden>
+          <button data-export="md"><i data-icon="text"></i>Markdown 报告</button>
+          <button data-export="json"><i data-icon="braces"></i>JSON 数据</button>
+        </div>
+      </div>
+    </div>
+    <div id="notice" role="alert" hidden></div>
+    <div id="warnings" hidden></div>
+    <section id="analysis">
+      <div class="metrics panel" id="metrics"></div>
+      <div class="panel timeline" id="timeline">
+        <div class="chart-head">
+          <h2>构建时间线</h2>
+          <div id="legend" aria-label="按类型筛选"></div>
+          <div class="spacer"></div>
+          <button class="outline small" id="chain" aria-pressed="false" title="突出显示推断出的最长依赖链"><i data-icon="route"></i>最长链</button>
+          <div class="zoom">
+            <button id="out" title="缩小" aria-label="缩小"><i data-icon="minus"></i></button>
+            <button id="reset" title="重置视图">100%</button>
+            <button id="in" title="放大" aria-label="放大"><i data-icon="plus"></i></button>
+          </div>
+          <button class="outline square" id="expand" aria-label="展开时间线" title="展开时间线"><i data-icon="expand"></i></button>
+        </div>
+        <div class="tracks" id="tracks"></div>
+        <button id="mobileSelection" aria-label="查看所选任务详情"></button>
+        <div class="chart-foot">
+          <div class="view-switch">
+            <button id="jobs" class="active" aria-pressed="true">构建任务</button>
+            <button id="all" aria-pressed="false">全部事件</button>
+          </div>
+          <span id="chart-note"><i data-icon="mouse"></i>拖动选区放大，双击重置</span>
+          <button class="plain" id="clearFilters" hidden>清除筛选</button>
+        </div>
+      </div>
+      <div class="lower">
+        <section class="panel table-panel">
+          <div class="subhead">
+            <h2 id="listTitle">耗时排行</h2>
+            <span class="count" id="total"></span>
+            <label class="search"><i data-icon="search"></i><input id="query" type="search" placeholder="搜索任务" aria-label="搜索任务"></label>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr>
+                <th>任务名称</th>
+                <th><button data-sort="count">次数</button></th>
+                <th><button data-sort="total_us">总耗时</button></th>
+                <th><button data-sort="self_us">自身耗时</button></th>
+              </tr></thead>
+              <tbody id="hotspots"></tbody>
+            </table>
+          </div>
+          <div id="pagination" class="pager"></div>
+        </section>
+        <aside class="panel detail-panel">
+          <div class="subhead"><h2>任务详情</h2><button id="focus" class="plain"><i data-icon="focus"></i>定位任务</button></div>
+          <div id="details"></div>
+        </aside>
+      </div>
+    </section>
+    <section id="comparison" hidden>
+      <div class="pair panel">
+        <div><small>基线构建</small><button id="baseButton" data-file="base"><i data-icon="file"></i><b id="baseName"></b><i data-icon="edit"></i></button></div>
+        <button id="swap" class="outline square" aria-label="交换两份记录" title="交换两份记录"><i data-icon="compare"></i></button>
+        <div><small>当前构建</small><button data-file="current"><i data-icon="file"></i><b id="nowName"></b><i data-icon="edit"></i></button></div>
+      </div>
+      <div id="diffContent"></div>
+    </section>
+    <footer><span>MoonTrace 0.1.0</span><span>MoonBit 构建分析工具</span></footer>
+  </main>
+  <dialog id="help">
+    <div class="subhead"><h2>使用指南</h2><button data-close class="plain" aria-label="关闭"><i data-icon="close"></i></button></div>
+    <div class="prose">
+      <h3>生成一份构建记录</h3>
+      <p>在 MoonBit 项目根目录运行下方命令。需要测量完整构建时，请使用干净的构建目录，避免缓存命中。</p>
+      <pre>moon --trace build</pre>
+      <p>导入生成的 <code>trace.json</code>，也可以把文件拖入页面。支持 Chrome Trace Event 的 X、B/E 和线程名称 M。每个文件最多 32 MiB。</p>
+      <h3>读懂时间线</h3>
+      <p>在「构建任务」中，每一段代表一次 n2.task。点击色块查看任务，点图例筛选类型，拖动选区放大。选择「全部事件」可展开驱动程序和嵌套区间。自身耗时只计同线程最内层的时间。</p>
+      <p>平均并行度是所选线程的累计忙碌时间除以整段记录的总耗时。它反映同时活跃的线程数，不能代表 CPU 使用率。</p>
+      <h3>最长依赖链与对比</h3>
+      <p>用命令行中匹配的产物路径推断依赖，按耗时计算最长链。缓存、未记录的依赖、资源限制和等待都会影响真实构建。缩短任务后的估算只反映链长变化。</p>
+      <p>在「构建对比」中选择基线。两次测量应使用相同的目标、环境与缓存条件。任务按完整名称和类型匹配，不受线程调度顺序影响。</p>
+      <h3>本地处理</h3>
+      <p>页面不上传文件。导出结果省略原始命令行，名称中仍可能包含本机路径。分享前请检查内容。</p>
+      <details><summary>开源许可与致谢</summary><pre id="notices"></pre></details>
+    </div>
+  </dialog>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+  <div class="drop" id="drop" hidden>松开以分析当前文件</div>
+  <div id="tooltip" role="tooltip" hidden></div>
+  <div class="loading" role="status" id="busy">正在解析构建记录…</div>
+  <script id="worker" type="text/plain">/* WORKER */</script>
+  <script id="resources" type="application/json">/* RESOURCES */</script>
+  <script>/* APP */</script>
+</body>
+</html>

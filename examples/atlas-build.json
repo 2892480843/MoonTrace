@@ -1,0 +1,846 @@
+{
+  "traceEvents": [
+    {
+      "ph": "M",
+      "pid": 1,
+      "tid": 0,
+      "name": "thread_name",
+      "args": {
+        "name": "main"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 0,
+      "name": "run_build",
+      "ts": 0,
+      "dur": 8240000,
+      "cat": "moon::cli::build"
+    },
+    {
+      "ph": "M",
+      "pid": 1,
+      "tid": 1,
+      "name": "thread_name",
+      "args": {
+        "name": "1"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "name": "n2.task",
+      "ts": 80000,
+      "dur": 690000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "generate atlas/tokens (wasm-gc)",
+        "cmdline": "atlas-generate  -o tokens.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "name": "task.exec",
+      "ts": 80500,
+      "dur": 689000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "name": "n2.task",
+      "ts": 860000,
+      "dur": 1000000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "build atlas/syntax (wasm-gc)",
+        "cmdline": "atlas-build -i tokens.mi:tokens -o syntax.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "name": "task.exec",
+      "ts": 860500,
+      "dur": 999000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "name": "n2.task",
+      "ts": 1980000,
+      "dur": 850000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "check atlas/types (wasm-gc)",
+        "cmdline": "atlas-check -i syntax.mi:syntax -o types.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "name": "task.exec",
+      "ts": 1980500,
+      "dur": 849000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "name": "n2.task",
+      "ts": 2960000,
+      "dur": 2050000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "build atlas/compiler (wasm-gc)",
+        "cmdline": "atlas-build -i parser.mi:parser -i types.mi:types -i lexer.mi:lexer -o compiler.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "name": "task.exec",
+      "ts": 2960500,
+      "dur": 2049000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "name": "n2.task",
+      "ts": 5140000,
+      "dur": 1320000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "build atlas/atlas (wasm-gc)",
+        "cmdline": "atlas-build -i compiler.mi:compiler -i optimizer.mi:optimizer -i runtime.mi:runtime -o atlas.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "name": "task.exec",
+      "ts": 5140500,
+      "dur": 1319000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "name": "n2.task",
+      "ts": 6560000,
+      "dur": 1030000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "link atlas/atlas-cli (wasm-gc)",
+        "cmdline": "atlas-link -i atlas.mi:atlas -o atlas-cli.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "name": "task.exec",
+      "ts": 6560500,
+      "dur": 1029000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "name": "n2.task",
+      "ts": 7680000,
+      "dur": 480000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "test atlas/smoke (wasm-gc)",
+        "cmdline": "atlas-test -i atlas-cli.mi:atlas-cli -o smoke.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "name": "task.exec",
+      "ts": 7680500,
+      "dur": 479000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "M",
+      "pid": 1,
+      "tid": 2,
+      "name": "thread_name",
+      "args": {
+        "name": "2"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "name": "n2.task",
+      "ts": 170000,
+      "dur": 850000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "check atlas/base (wasm-gc)",
+        "cmdline": "atlas-check  -o base.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "name": "task.exec",
+      "ts": 170500,
+      "dur": 849000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "name": "n2.task",
+      "ts": 1140000,
+      "dur": 1590000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "build atlas/parser (wasm-gc)",
+        "cmdline": "atlas-build -i base.mi:base -i core.mi:core -o parser.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "name": "task.exec",
+      "ts": 1140500,
+      "dur": 1589000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "name": "n2.task",
+      "ts": 2840000,
+      "dur": 600000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "generate atlas/nodes (wasm-gc)",
+        "cmdline": "atlas-generate -i parser.mi:parser -o nodes.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "name": "task.exec",
+      "ts": 2840500,
+      "dur": 599000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "name": "n2.task",
+      "ts": 3560000,
+      "dur": 1260000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "build atlas/optimizer (wasm-gc)",
+        "cmdline": "atlas-build -i nodes.mi:nodes -o optimizer.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "name": "task.exec",
+      "ts": 3560500,
+      "dur": 1259000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "name": "n2.task",
+      "ts": 5210000,
+      "dur": 640000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "check atlas/cli (wasm-gc)",
+        "cmdline": "atlas-check -i compiler.mi:compiler -o cli.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "name": "task.exec",
+      "ts": 5210500,
+      "dur": 639000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "name": "n2.task",
+      "ts": 5970000,
+      "dur": 1150000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "link atlas/tools (wasm-gc)",
+        "cmdline": "atlas-link -i cli.mi:cli -o tools.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "name": "task.exec",
+      "ts": 5970500,
+      "dur": 1149000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "M",
+      "pid": 1,
+      "tid": 3,
+      "name": "thread_name",
+      "args": {
+        "name": "3"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 3,
+      "name": "n2.task",
+      "ts": 60000,
+      "dur": 910000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "build atlas/core (wasm-gc)",
+        "cmdline": "atlas-build  -o core.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 3,
+      "name": "task.exec",
+      "ts": 60500,
+      "dur": 909000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 3,
+      "name": "n2.task",
+      "ts": 1080000,
+      "dur": 530000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "generate atlas/grammar (wasm-gc)",
+        "cmdline": "atlas-generate -i core.mi:core -o grammar.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 3,
+      "name": "task.exec",
+      "ts": 1080500,
+      "dur": 529000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 3,
+      "name": "n2.task",
+      "ts": 1750000,
+      "dur": 820000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "build atlas/lexer (wasm-gc)",
+        "cmdline": "atlas-build -i grammar.mi:grammar -o lexer.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 3,
+      "name": "task.exec",
+      "ts": 1750500,
+      "dur": 819000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 3,
+      "name": "n2.task",
+      "ts": 2980000,
+      "dur": 1290000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "build atlas/runtime (wasm-gc)",
+        "cmdline": "atlas-build -i parser.mi:parser -o runtime.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 3,
+      "name": "task.exec",
+      "ts": 2980500,
+      "dur": 1289000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 3,
+      "name": "n2.task",
+      "ts": 4370000,
+      "dur": 770000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "link atlas/runtime-lib (wasm-gc)",
+        "cmdline": "atlas-link -i runtime.mi:runtime -o runtime-lib.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 3,
+      "name": "task.exec",
+      "ts": 4370500,
+      "dur": 769000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 3,
+      "name": "n2.task",
+      "ts": 5480000,
+      "dur": 1470000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "test atlas/integration (wasm-gc)",
+        "cmdline": "atlas-test -i runtime-lib.mi:runtime-lib -o integration.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 3,
+      "name": "task.exec",
+      "ts": 5480500,
+      "dur": 1469000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "M",
+      "pid": 1,
+      "tid": 4,
+      "name": "thread_name",
+      "args": {
+        "name": "4"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 4,
+      "name": "n2.task",
+      "ts": 440000,
+      "dur": 840000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "check atlas/model (wasm-gc)",
+        "cmdline": "atlas-check  -o model.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 4,
+      "name": "task.exec",
+      "ts": 440500,
+      "dur": 839000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 4,
+      "name": "n2.task",
+      "ts": 1430000,
+      "dur": 800000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "generate atlas/routes (wasm-gc)",
+        "cmdline": "atlas-generate -i model.mi:model -o routes.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 4,
+      "name": "task.exec",
+      "ts": 1430500,
+      "dur": 799000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 4,
+      "name": "n2.task",
+      "ts": 2370000,
+      "dur": 740000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "check atlas/router (wasm-gc)",
+        "cmdline": "atlas-check -i routes.mi:routes -o router.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 4,
+      "name": "task.exec",
+      "ts": 2370500,
+      "dur": 739000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 4,
+      "name": "n2.task",
+      "ts": 3290000,
+      "dur": 1360000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "build atlas/server (wasm-gc)",
+        "cmdline": "atlas-build -i router.mi:router -i storage.mi:storage -o server.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 4,
+      "name": "task.exec",
+      "ts": 3290500,
+      "dur": 1359000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 4,
+      "name": "n2.task",
+      "ts": 4830000,
+      "dur": 1100000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "link atlas/api (wasm-gc)",
+        "cmdline": "atlas-link -i server.mi:server -o api.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 4,
+      "name": "task.exec",
+      "ts": 4830500,
+      "dur": 1099000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 4,
+      "name": "n2.task",
+      "ts": 6100000,
+      "dur": 1380000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "test atlas/api-test (wasm-gc)",
+        "cmdline": "atlas-test -i api.mi:api -o api-test.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 4,
+      "name": "task.exec",
+      "ts": 6100500,
+      "dur": 1379000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "M",
+      "pid": 1,
+      "tid": 5,
+      "name": "thread_name",
+      "args": {
+        "name": "5"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 5,
+      "name": "n2.task",
+      "ts": 960000,
+      "dur": 1150000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "generate atlas/assets (wasm-gc)",
+        "cmdline": "atlas-generate -i tokens.mi:tokens -o assets.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 5,
+      "name": "task.exec",
+      "ts": 960500,
+      "dur": 1149000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 5,
+      "name": "n2.task",
+      "ts": 2190000,
+      "dur": 1200000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "build atlas/view (wasm-gc)",
+        "cmdline": "atlas-build -i assets.mi:assets -i syntax.mi:syntax -o view.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 5,
+      "name": "task.exec",
+      "ts": 2190500,
+      "dur": 1199000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 5,
+      "name": "n2.task",
+      "ts": 3520000,
+      "dur": 650000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "check atlas/styles (wasm-gc)",
+        "cmdline": "atlas-check -i view.mi:view -o styles.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 5,
+      "name": "task.exec",
+      "ts": 3520500,
+      "dur": 649000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 5,
+      "name": "n2.task",
+      "ts": 4620000,
+      "dur": 1160000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "build atlas/renderer (wasm-gc)",
+        "cmdline": "atlas-build -i styles.mi:styles -i runtime.mi:runtime -o renderer.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 5,
+      "name": "task.exec",
+      "ts": 4620500,
+      "dur": 1159000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 5,
+      "name": "n2.task",
+      "ts": 5920000,
+      "dur": 790000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "link atlas/web (wasm-gc)",
+        "cmdline": "atlas-link -i renderer.mi:renderer -o web.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 5,
+      "name": "task.exec",
+      "ts": 5920500,
+      "dur": 789000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "M",
+      "pid": 1,
+      "tid": 6,
+      "name": "thread_name",
+      "args": {
+        "name": "6"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 6,
+      "name": "n2.task",
+      "ts": 1030000,
+      "dur": 620000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "check atlas/io (wasm-gc)",
+        "cmdline": "atlas-check -i core.mi:core -o io.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 6,
+      "name": "task.exec",
+      "ts": 1030500,
+      "dur": 619000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 6,
+      "name": "n2.task",
+      "ts": 1790000,
+      "dur": 1190000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "build atlas/storage (wasm-gc)",
+        "cmdline": "atlas-build -i io.mi:io -o storage.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 6,
+      "name": "task.exec",
+      "ts": 1790500,
+      "dur": 1189000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 6,
+      "name": "n2.task",
+      "ts": 3140000,
+      "dur": 920000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "generate atlas/bindings (wasm-gc)",
+        "cmdline": "atlas-generate -i storage.mi:storage -o bindings.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 6,
+      "name": "task.exec",
+      "ts": 3140500,
+      "dur": 919000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 6,
+      "name": "n2.task",
+      "ts": 4170000,
+      "dur": 1410000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "build atlas/native (wasm-gc)",
+        "cmdline": "atlas-build -i bindings.mi:bindings -o native.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 6,
+      "name": "task.exec",
+      "ts": 4170500,
+      "dur": 1409000,
+      "cat": "n2::task"
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 6,
+      "name": "n2.task",
+      "ts": 5800000,
+      "dur": 1390000,
+      "cat": "n2::task",
+      "args": {
+        "desc": "test atlas/bench (wasm-gc)",
+        "cmdline": "atlas-test -i native.mi:native -o bench.mi"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 6,
+      "name": "task.exec",
+      "ts": 5800500,
+      "dur": 1389000,
+      "cat": "n2::task"
+    }
+  ]
+}
