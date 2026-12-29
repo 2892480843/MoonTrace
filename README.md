@@ -10,7 +10,7 @@
 
 解压带有 `dist/` 的交付包后，可以直接用浏览器打开 **`dist/MoonTrace.html`**。页面包含分析引擎、示例和使用指南，不需要服务器。
 
-从源码构建需要 [MoonBit 工具链](https://www.moonbitlang.com/download/) 和 Node.js 20 或更高版本。项目只依赖 MoonBit 标准库和 Node 内置模块，无须安装 npm 包或访问 Mooncakes。
+从源码构建使用 MoonBit `0.10.14+7d59c7ec9` 和 Node.js 20 或更高版本。可从[工具链版本归档](https://github.com/chawyehsu/moonbit-binaries/releases/tag/v0.10.14%2B7d59c7ec9)获取对应版本。新版编译器的格式及导出语法可能不同，Linux x86_64 的安装和校验步骤见 [CI 配置](.github/workflows/ci.yml)。项目只依赖 MoonBit 标准库和 Node 内置模块，无须安装 npm 包或访问 Mooncakes。
 
 ```sh
 npm run build
@@ -71,7 +71,7 @@ fn print_report(source : String) -> Unit {
 }
 ```
 
-项目目前在本地开发，尚未发布到 Mooncakes。模块名中的 `yunshang` 来自本机 Git 配置。公开发布前请核对命名空间。
+项目源码托管在 [2892480843/MoonTrace](https://github.com/2892480843/MoonTrace)，尚未发布到 Mooncakes。`yunshang/moontrace` 为源码中的模块名。
 
 ## 验证
 

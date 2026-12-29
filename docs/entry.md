@@ -33,4 +33,4 @@ MoonTrace 帮助 MoonBit 库维护者解释一次构建为什么变慢。它直�
 
 ## 申报前需落实
 
-按[赛事官网](https://moonbitlang.github.io/Hackathon2026/)和最新章程核对当期时间、资格及要求。当前交付包含真实的本地 Git 提交。仍需用参赛者自己的账号建立公开仓库并保留后续开发记录，再填写仓库地址、报名信息和队员 GitHub ID。按官方要求加入交流群并登录 MoonBit365。本文没有代填身份或声明已报名。
+公开仓库为 [2892480843/MoonTrace](https://github.com/2892480843/MoonTrace)，开发过程见[提交记录](https://github.com/2892480843/MoonTrace/commits/main/)。申报前按[赛事官网](https://moonbitlang.github.io/Hackathon2026/)和最新章程核对当期时间、资格及要求，填写仓库地址、报名信息和队员 GitHub ID，并按官方要求加入交流群、登录 MoonBit365。

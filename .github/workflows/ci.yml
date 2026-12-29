@@ -14,12 +14,30 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install MoonBit
+      - name: Install the tested MoonBit 0.10.14 toolchain
+        working-directory: ${{ runner.temp }}
         run: |
-          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          set -euo pipefail
+          # The formatter and generated interfaces are compiler-version dependent.
+          version='v0.10.14%2B7d59c7ec9'
+          archive="https://github.com/chawyehsu/moonbit-binaries/releases/download/$version"
+          curl -fsSL --retry 3 "$archive/moonbit-$version-x86_64-unknown-linux.tar.gz" -o moonbit.tar.gz
+          curl -fsSL --retry 3 "$archive/moonbit-core-$version-universal.zip" -o core.zip
+          sha256sum -c <<'CHECKSUMS'
+          9226694de9ff978db1ecf820b7710c4224e84ec7a76b19a222d96f0cd4e31b6a  moonbit.tar.gz
+          63e5b99991ac8fd49556b1e17bdcbdc662d797000250dd11ef090f38a2175e84  core.zip
+          CHECKSUMS
+          mkdir -p "$HOME/.moon"
+          tar -xzf moonbit.tar.gz -C "$HOME/.moon"
+          unzip -q core.zip -d "$HOME/.moon/lib"
+          chmod +x "$HOME/.moon/bin/"* "$HOME/.moon/bin/internal/tcc"
+          export PATH="$HOME/.moon/bin:$PATH"
+          moon -C "$HOME/.moon/lib/core" bundle --warn-list -a --all
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
       - name: Check interfaces and formatting
         run: |
