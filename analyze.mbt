@@ -116,6 +116,24 @@ fn aggregate(tasks : Array[Task]) -> Array[Hotspot] {
 }
 
 ///|
+/// A real n2 worker cannot execute two jobs at once. Fall back to the
+/// interval view for a malformed or ambiguous worker layout.
+fn overlapping_workers(slices : Array[@trace.Slice]) -> Bool {
+  let ends : Map[(String, String), Double] = Map([])
+  for s in slices {
+    if s.name != "n2.task" {
+      continue
+    }
+    let worker = (s.pid, s.tid)
+    if ends.get(worker) is Some(previous) && s.start < previous {
+      return true
+    }
+    ends[worker] = s.end
+  }
+  false
+}
+
+///|
 /// Analyze measured duration events. With all_events enabled, keep the
 /// driver's nested spans as well as the worker tasks and charge self time
 /// to the innermost interval. Otherwise prefer complete worker jobs.
@@ -127,7 +145,10 @@ pub fn analyze(
     Ok(t) => t
     Err(message) => return Err(message)
   }
-  let workers = !all_events && trace.slices.any(fn(s) { s.name == "n2.task" })
+  let overlap = !all_events && overlapping_workers(trace.slices)
+  let workers = !all_events &&
+    !overlap &&
+    trace.slices.any(fn(s) { s.name == "n2.task" })
   let wall = trace.end - trace.start
   let points : Array[(Double, Int)] = []
   let tasks : Array[Task] = []
@@ -151,7 +172,9 @@ pub fn analyze(
     })
     let lane = lanes[thread]
     let start = s.start - trace.start
-    let end = start + s.duration
+    // Subtract the same origin from both endpoints so that coincident B/E
+    // boundaries stay bit-identical after normalization.
+    let end = s.end - trace.start
     let depth = if workers { 0 } else { s.depth }
     lane.rows = lane.rows.max(depth + 1)
     // Merge overlapping intervals on this thread before the global sweep.
@@ -199,7 +222,8 @@ pub fn analyze(
   })
   let usage = sweep(points, wall)
   let graph = if workers {
-    match @graph.infer(jobs) {
+    let processes = tasks.map(t => threads[t.thread].pid)
+    match @graph.infer(jobs, processes~) {
       Err(err) => return Err(err)
       Ok(plan) => Some(plan)
     }
@@ -207,6 +231,11 @@ pub fn analyze(
     None
   }
   let warnings = trace.warnings.copy()
+  if overlap {
+    warnings.push(
+      "Overlapping n2.task jobs on a single thread. Showing all events.",
+    )
+  }
   let rejected = match graph {
     Some(plan) => plan.rejected
     None => 0
@@ -233,7 +262,7 @@ pub fn analyze(
     intervals: trace.slices.length(),
     records: trace.records,
     ignored: trace.ignored,
-    problems: trace.problems + rejected,
+    problems: trace.problems + rejected + (if overlap { 1 } else { 0 }),
   }
   Ok({
     summary,

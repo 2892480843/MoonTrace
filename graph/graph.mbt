@@ -91,8 +91,15 @@ fn slacks(
 /// Match exact artifact paths across the observed jobs. Missing producers
 /// are normal for cached artifacts. Ambiguous or impossible edges are
 /// counted as rejected rather than guessed.
-pub fn infer(jobs : Array[Job]) -> Result[Plan, String] {
-  let producers : Map[String, Int] = Map([])
+pub fn infer(
+  jobs : Array[Job],
+  processes? : Array[String],
+) -> Result[Plan, String] {
+  let scopes = processes.unwrap_or(Array::make(jobs.length(), ""))
+  if scopes.length() != jobs.length() {
+    return Err("Expected one process identifier per job")
+  }
+  let producers : Map[(String, String), Int] = Map([])
   let reads : Array[Array[String]] = []
   let durations : Array[Double] = []
   for id, job in jobs {
@@ -109,10 +116,11 @@ pub fn infer(jobs : Array[Job]) -> Result[Plan, String] {
       if output.is_empty() {
         continue
       }
-      if producers.get(output).unwrap_or(id) == id {
-        producers[output] = id
+      let key = (scopes[id], output)
+      if producers.get(key).unwrap_or(id) == id {
+        producers[key] = id
       } else {
-        producers[output] = -1
+        producers[key] = -1
       }
     }
   }
@@ -122,7 +130,7 @@ pub fn infer(jobs : Array[Job]) -> Result[Plan, String] {
   for id, inputs in reads {
     let unique : Map[Int, Bool] = Map([])
     for input in inputs {
-      guard producers.get(input) is Some(parent) else { continue }
+      guard producers.get((scopes[id], input)) is Some(parent) else { continue }
       if parent < 0 ||
         parent >= id ||
         jobs[parent].start + jobs[parent].duration > jobs[id].start + 1.0e-6 {

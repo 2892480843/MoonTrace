@@ -81,3 +81,47 @@ test "budget does not accept a partial trace" {
   assert_true(@moontrace.evaluate(r, None, max_ms=1000) is Err(_))
   assert_true(@moontrace.evaluate(r, None, strict=true) is Err(_))
 }
+
+///|
+test "overlapping worker jobs fall back to intervals and a strict diagnostic" {
+  let input =
+    #|[{"ph":"X","name":"n2.task","ts":1,"dur":8},
+    #| {"ph":"X","name":"n2.task","ts":2,"dur":4}]
+  guard @moontrace.analyze(input) is Ok(r) else { fail("bad trace") }
+  assert_eq(r.summary.mode, "events")
+  assert_eq(r.summary.problems, 1)
+  assert_eq(r.summary.work_us, 8.0)
+  assert_eq(r.tasks[0].self_us, 4.0)
+  assert_true(@moontrace.evaluate(r, None, strict=true) is Err(_))
+}
+
+///|
+test "same relative artifact paths in two processes are separate" {
+  let input =
+    #|[{"ph":"X","name":"n2.task","pid":1,"ts":0,"dur":3,"args":{"cmdline":"-o lib.mi"}},
+    #| {"ph":"X","name":"n2.task","pid":2,"ts":0,"dur":2,"args":{"cmdline":"-o lib.mi"}},
+    #| {"ph":"X","name":"n2.task","pid":2,"ts":2,"dur":4,"args":{"cmdline":"-i lib.mi"}}]
+  guard @moontrace.analyze(input) is Ok(r) && r.graph is Some(g) else {
+    fail("no plan")
+  }
+  assert_eq(g.edges, 1)
+  assert_eq(g.rejected, 0)
+  assert_true(g.chain == [1, 2])
+}
+
+///|
+test "zero self time in baseline has no percent" {
+  let original =
+    #|[{"ph":"X","ts":0,"dur":10,"name":"parent"},
+    #| {"ph":"X","ts":0,"dur":10,"name":"child"}]
+  let current =
+    #|[{"ph":"X","ts":0,"dur":10,"name":"parent"}]
+  guard @moontrace.analyze(original) is Ok(a) &&
+    @moontrace.analyze(current) is Ok(b) &&
+    @moontrace.compare(a, b) is Ok(diff) else {
+    fail("comparison failed")
+  }
+  assert_eq(diff.changes[0].before_count, 1)
+  assert_eq(diff.changes[0].before_us, 0.0)
+  assert_true(diff.changes[0].percent is None)
+}

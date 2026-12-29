@@ -2,7 +2,7 @@
 package "yunshang/moontrace/graph"
 
 // Values
-pub fn infer(Array[Job]) -> Result[Plan, String]
+pub fn infer(Array[Job], processes? : Array[String]) -> Result[Plan, String]
 
 // Errors
 

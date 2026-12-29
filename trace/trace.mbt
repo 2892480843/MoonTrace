@@ -8,6 +8,7 @@ pub struct Slice {
   tid : String
   thread : String
   start : Double
+  end : Double
   duration : Double
   description : String
   command : String
@@ -284,6 +285,7 @@ pub fn decode(source : String) -> Result[Trace, String] {
       tid,
       thread: names.get_or_default(item.thread_id, tid),
       start: item.begin.time,
+      end: item.end,
       duration: item.end - item.begin.time,
       description: argument(fields, "desc").trim(chars="\" ").to_owned(),
       command: argument(fields, "cmdline"),

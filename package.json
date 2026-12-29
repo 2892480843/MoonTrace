@@ -7,6 +7,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "moon test --deny-warn --target js && moon test --deny-warn --target wasm-gc && npm run build && node --test scripts/*.test.mjs",
+    "test:real": "npm run build && node scripts/real.mjs",
     "demo": "node dist/moontrace.cjs examples/self-build.json"
   }
 }

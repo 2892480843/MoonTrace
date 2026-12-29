@@ -44,7 +44,7 @@ function showComparison() {
   const d=state.diff, page=state.diffPage;
   const source=d.changes.slice(page*15,(page+1)*15);
   const table=source.map(c => {
-    const variation = !c.before_count?'新增':!c.after_count?'移除':c.percent===null?'—':signed(c.percent)+trimNumber(c.percent)+'%';
+    const variation = !c.before_count?'新增':!c.after_count?'移除':c.percent==null?'—':signed(c.percent)+trimNumber(c.percent)+'%';
     return `<tr><td title="${esc(c.name)}"><span class="swatch" style="${colors(c.kind)}"></span>${esc(c.name)}</td>
       <td>${c.before_count} → ${c.after_count}</td><td>${time(c.before_us)}</td><td>${time(c.after_us)}</td>
       <td class="${tone(c.delta_us)}">${signed(c.delta_us)}${time(c.delta_us)}</td>
