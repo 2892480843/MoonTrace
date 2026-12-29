@@ -1,0 +1,37 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "yunshang/moontrace/graph"
+
+// Values
+pub fn infer(Array[Job]) -> Result[Plan, String]
+
+// Errors
+
+// Types and methods
+pub struct Forecast {
+  chain : Array[Int]
+  length_us : Double
+  saved_us : Double
+} derive(ToJson)
+pub fn Forecast::to_json(Self) -> Json
+
+pub(all) struct Job {
+  start : Double
+  duration : Double
+  command : String
+}
+
+pub struct Plan {
+  parents : Array[Array[Int]]
+  durations : Array[Double]
+  edges : Int
+  rejected : Int
+  chain : Array[Int]
+  length_us : Double
+  slack_us : Array[Double]
+} derive(ToJson)
+pub fn Plan::simulate(Self, Int, Double) -> Result[Forecast, String]
+pub fn Plan::to_json(Self) -> Json
+
+// Type aliases
+
+// Traits
