@@ -1,0 +1,12 @@
+import {
+  "yunshang/moontrace" @core,
+}
+
+options(
+  link: {
+    "js": {
+      "exports": [ "load_trace", "diff", "simulate", "markdown", "gate" ],
+      "format": "cjs",
+    },
+  },
+)

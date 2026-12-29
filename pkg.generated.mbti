@@ -1,0 +1,112 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "yunshang/moontrace"
+
+import {
+  "yunshang/moontrace/graph",
+}
+
+// Values
+pub fn analyze(String, all_events? : Bool) -> Result[Report, String]
+
+pub fn compare(Report, Report) -> Result[Comparison, String]
+
+pub fn evaluate(Report, Comparison?, max_ms? : Double, max_growth? : Double, strict? : Bool) -> Result[Array[String], String]
+
+pub fn markdown(Report, Comparison?) -> String
+
+// Errors
+
+// Types and methods
+pub struct Change {
+  name : String
+  kind : String
+  before_us : Double
+  after_us : Double
+  before_count : Int
+  after_count : Int
+  delta_us : Double
+  percent : Double?
+} derive(ToJson)
+pub fn Change::to_json(Self) -> Json
+
+pub struct Comparison {
+  baseline : Summary
+  current : Summary
+  wall_delta_us : Double
+  growth : Double
+  changes : Array[Change]
+  baseline_warnings : Array[String]
+} derive(ToJson)
+pub fn Comparison::to_json(Self) -> Json
+
+pub struct Hotspot {
+  name : String
+  kind : String
+  count : Int
+  total_us : Double
+  self_us : Double
+  max_us : Double
+  worst_id : Int
+} derive(ToJson)
+pub fn Hotspot::to_json(Self) -> Json
+
+pub struct Level {
+  start_us : Double
+  active : Int
+} derive(ToJson)
+pub fn Level::to_json(Self) -> Json
+
+pub struct Report {
+  summary : Summary
+  tasks : Array[Task]
+  threads : Array[Thread]
+  activity : Array[Level]
+  hotspots : Array[Hotspot]
+  graph : @graph.Plan?
+  warnings : Array[String]
+} derive(ToJson)
+pub fn Report::to_json(Self) -> Json
+
+pub struct Summary {
+  mode : String
+  wall_us : Double
+  work_us : Double
+  busy_us : Double
+  idle_us : Double
+  peak : Int
+  average : Double
+  tasks : Int
+  threads : Int
+  intervals : Int
+  records : Int
+  ignored : Int
+  problems : Int
+} derive(ToJson)
+pub fn Summary::to_json(Self) -> Json
+
+pub struct Task {
+  id : Int
+  name : String
+  label : String
+  kind : String
+  category : String
+  thread : Int
+  depth : Int
+  start_us : Double
+  duration_us : Double
+  self_us : Double
+} derive(ToJson)
+pub fn Task::to_json(Self) -> Json
+
+pub struct Thread {
+  pid : String
+  tid : String
+  name : String
+  rows : Int
+  busy_us : Double
+} derive(ToJson)
+pub fn Thread::to_json(Self) -> Json
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "yunshang/moontrace/cmd/bridge"
+
+// Values
+pub fn diff() -> String
+
+pub fn gate(Int, Double, Double, Int) -> String
+
+pub fn load_trace(String, Int, Int) -> String
+
+pub fn markdown(Int) -> String
+
+pub fn simulate(Int, Double) -> String
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
