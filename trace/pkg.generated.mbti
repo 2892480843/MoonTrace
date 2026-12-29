@@ -1,0 +1,36 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "yunshang/moontrace/trace"
+
+// Values
+pub fn decode(String) -> Result[Trace, String]
+
+// Errors
+
+// Types and methods
+pub struct Slice {
+  name : String
+  category : String
+  pid : String
+  tid : String
+  thread : String
+  start : Double
+  duration : Double
+  description : String
+  command : String
+  depth : Int
+  self_us : Double
+}
+
+pub struct Trace {
+  slices : Array[Slice]
+  records : Int
+  ignored : Int
+  problems : Int
+  warnings : Array[String]
+  start : Double
+  end : Double
+}
+
+// Type aliases
+
+// Traits
