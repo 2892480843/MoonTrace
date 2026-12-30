@@ -5,7 +5,14 @@ import {
 options(
   link: {
     "js": {
-      "exports": [ "load_trace", "diff", "simulate", "markdown", "gate" ],
+      "exports": [
+        "load_trace",
+        "diff",
+        "simulate",
+        "markdown",
+        "gate",
+        "gate_with_tasks",
+      ],
       "format": "cjs",
     },
   },

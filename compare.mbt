@@ -101,10 +101,14 @@ pub fn evaluate(
   comparison : Comparison?,
   max_ms? : Double,
   max_growth? : Double,
+  max_task_delta_ms? : Double,
   strict? : Bool = false,
 ) -> Result[Array[String], String] {
   let failures : Array[String] = []
-  if strict || max_ms is Some(_) || max_growth is Some(_) {
+  if strict ||
+    max_ms is Some(_) ||
+    max_growth is Some(_) ||
+    max_task_delta_ms is Some(_) {
     if report.summary.problems > 0 ||
       (comparison is Some(c) && c.baseline.problems > 0) {
       return Err(
@@ -129,6 +133,26 @@ pub fn evaluate(
     }
     if c.growth > limit {
       failures.push("Wall time growth exceeds \{limit}%")
+    }
+  }
+  if max_task_delta_ms is Some(limit) {
+    if limit.is_nan() || limit.is_inf() || limit < 0.0 {
+      return Err("Expected a finite nonnegative task delta budget")
+    }
+    guard comparison is Some(c) else {
+      return Err("A task delta budget requires a baseline")
+    }
+    for item in c.changes {
+      if item.before_count == 0 || item.after_count == 0 {
+        continue
+      }
+      let delta_ms = item.delta_us / 1000.0
+      if delta_ms > limit {
+        let name = item.name.to_json().stringify()
+        failures.push(
+          "Task \{name} self time increased by \{delta_ms} ms (limit \{limit} ms)",
+        )
+      }
     }
   }
   Ok(failures)

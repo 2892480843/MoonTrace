@@ -69,6 +69,17 @@ pub fn gate(
   growth : Double,
   strict : Int,
 ) -> String {
+  gate_with_tasks(with_baseline, duration, growth, strict, -1)
+}
+
+///|
+pub fn gate_with_tasks(
+  with_baseline : Int,
+  duration : Double,
+  growth : Double,
+  strict : Int,
+  task_delta : Double,
+) -> String {
   guard current.val is Some(report) else { return error_json("Missing trace") }
   let c = match optional_comparison(with_baseline) {
     Err(e) => return error_json(e)
@@ -76,7 +87,16 @@ pub fn gate(
   }
   let max_ms = if duration == -1 { None } else { Some(duration) }
   let max_growth = if growth == -1 { None } else { Some(growth) }
-  match @core.evaluate(report, c, max_ms?, max_growth?, strict=strict != 0) {
+  let max_task_delta_ms = if task_delta == -1 { None } else { Some(task_delta) }
+  match
+    @core.evaluate(
+      report,
+      c,
+      max_ms?,
+      max_growth?,
+      max_task_delta_ms?,
+      strict=strict != 0,
+    ) {
     Ok(failures) => Json::object({ "failures": failures.to_json() }).stringify()
     Err(e) => error_json(e)
   }

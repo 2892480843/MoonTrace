@@ -58,7 +58,14 @@ node dist/moontrace.cjs --all-events --json - < examples/self-build.json
 | `--all-events` | 两份输入均按全部事件统计 |
 | `--max-ms N` | 总耗时上限，单位毫秒 |
 | `--max-growth N` | 总耗时相对基线的增长上限，单位为百分比，需提供基线 |
+| `--max-task-delta-ms N` | 同名同类型任务的累计自身耗时增量上限，单位为毫秒，需提供基线 |
 | `--strict` | 出现数据诊断即失败，指定任一预算时自动生效 |
+
+`--max-task-delta-ms` 只检查两次构建中都出现的任务组。每组跨线程累加自身耗时，扣除嵌套子任务的时间。新增或删除的任务仍在对比报告中列出。下面的样本总耗时增幅低于 10%，但 atlas/compiler 增加了 375.6 毫秒，超过 300 毫秒的上限，因此返回 1。
+
+~~~sh
+node dist/moontrace.cjs examples/atlas-build.json -b examples/atlas-base.json --max-growth 10 --max-task-delta-ms 300
+~~~
 
 退出码 `0` 表示成功，`1` 表示超过至少一项预算，`2` 表示输入、用法或严格检查出错。等于上限时通过。机器可读结果写入标准输出，错误写入标准错误。保留报告时使用 shell 重定向即可。
 

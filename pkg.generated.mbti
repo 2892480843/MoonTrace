@@ -10,7 +10,7 @@ pub fn analyze(String, all_events? : Bool) -> Result[Report, String]
 
 pub fn compare(Report, Report) -> Result[Comparison, String]
 
-pub fn evaluate(Report, Comparison?, max_ms? : Double, max_growth? : Double, strict? : Bool) -> Result[Array[String], String]
+pub fn evaluate(Report, Comparison?, max_ms? : Double, max_growth? : Double, max_task_delta_ms? : Double, strict? : Bool) -> Result[Array[String], String]
 
 pub fn markdown(Report, Comparison?) -> String
 

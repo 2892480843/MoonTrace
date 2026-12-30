@@ -85,3 +85,15 @@ test('offline page embeds the same core, samples and notices and needs no host',
   assert.deepEqual(data.examples['atlas-build'],JSON.parse(read(demo)));
   assert.ok(data.notices.includes('Apache License'));
 });
+
+test('task budget reports existing regressions, excluding new tasks',()=>{
+  const args=[demo,'-b',base,'-j','--max-growth','10','--max-task-delta-ms'];
+  const result=cli([...args,'300'],1);
+  const {failures}=JSON.parse(result.stdout);
+  assert.equal(failures.length,1);
+  assert.match(failures[0],/atlas\/compiler.*375\.6 ms/);
+  assert.ok(result.stderr.includes(failures[0]));
+  cli([...args,'375.6']);
+  assert.match(cli([demo,'--max-task-delta-ms','0'],2).stderr,/--baseline/);
+  cli([...args,'NaN'],2);
+});

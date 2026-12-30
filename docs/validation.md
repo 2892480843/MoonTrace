@@ -7,11 +7,11 @@
 | 命令或操作 | 本地结果 |
 | --- | --- |
 | `moon fmt --check`、`moon check --deny-warn` | 通过 |
-| `moon test --target js --deny-warn` | 21 项通过 |
-| `moon test --target wasm-gc --deny-warn` | 21 项通过 |
-| `moon test --target wasm --deny-warn` | 21 项通过 |
-| `moon test --target native --deny-warn` | 21 项通过 |
-| `npm test` | 重新执行 JS 与 Wasm GC 测试，另有 7 项命令行与打包测试通过 |
+| `moon test --target js --deny-warn` | 24 项通过 |
+| `moon test --target wasm-gc --deny-warn` | 24 项通过 |
+| `moon test --target wasm --deny-warn` | 24 项通过 |
+| `moon test --target native --deny-warn` | 24 项通过 |
+| `npm test` | 重新执行 JS 与 Wasm GC 测试，另有 8 项命令行与打包测试通过 |
 | `npm run test:real` | 新建临时副本并编译，直接对照原始任务边界，识别出 5 个任务和 7 条依赖 |
 | Chrome 浏览器 | 本地文件打开成功。验证桌面和手机尺寸、导入、最长链筛选、缩放、搜索、切换事件、对比与导出 |
 

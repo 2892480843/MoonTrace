@@ -141,3 +141,29 @@ test "simultaneous workers can skip intermediate levels" {
   guard @moontrace.analyze(source) is Ok(r) else { fail("bad trace") }
   assert_true(r.concurrency_us == [0.0, 0.0, 0.5])
 }
+
+///|
+test "task budget catches cumulative growth hidden by parallel work" {
+  let before =
+    #|[{"ph":"X","name":"a","ts":0,"dur":400},
+    #| {"ph":"X","name":"long","tid":1,"ts":0,"dur":5000}]
+  let after =
+    #|[{"ph":"X","name":"a","ts":0,"dur":600},
+    #| {"ph":"X","name":"a","tid":2,"ts":0,"dur":500},
+    #| {"ph":"X","name":"long","tid":1,"ts":0,"dur":5000},
+    #| {"ph":"X","name":"new","tid":3,"ts":0,"dur":3000}]
+  guard @moontrace.analyze(before) is Ok(a) &&
+    @moontrace.analyze(after) is Ok(b) &&
+    @moontrace.compare(a, b) is Ok(c) else {
+    fail("comparison")
+  }
+  assert_true(
+    @moontrace.evaluate(b, Some(c), max_growth=0, max_task_delta_ms=0.7)
+    is Ok([]),
+  )
+  assert_true(
+    @moontrace.evaluate(b, Some(c), max_task_delta_ms=0.6999) is Ok([_]),
+  )
+  assert_true(@moontrace.evaluate(b, None, max_task_delta_ms=0) is Err(_))
+  assert_true(@moontrace.evaluate(b, Some(c), max_task_delta_ms=-1) is Err(_))
+}

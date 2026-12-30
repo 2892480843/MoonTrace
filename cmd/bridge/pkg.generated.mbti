@@ -6,6 +6,8 @@ pub fn diff() -> String
 
 pub fn gate(Int, Double, Double, Int) -> String
 
+pub fn gate_with_tasks(Int, Double, Double, Int, Double) -> String
+
 pub fn load_trace(String, Int, Int) -> String
 
 pub fn markdown(Int) -> String

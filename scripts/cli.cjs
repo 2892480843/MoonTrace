@@ -11,6 +11,7 @@ const help = [
   '      --all-events     包括驱动程序与嵌套事件',
   '      --max-ms N       总耗时上限，单位毫秒',
   '      --max-growth N   相对基线的总耗时增幅上限，单位 %',
+  '      --max-task-delta-ms N  同名同类型任务累计自身耗时增量上限，单位毫秒，需基线',
   '      --strict         遇到数据诊断返回退出码 2',
   '  -h, --help           显示帮助',
   '',
@@ -35,6 +36,7 @@ function execute(args) {
   const { positionals, values } = parseArgs({ args, allowPositionals: true, options: {
     baseline: { type: 'string', short: 'b' }, json: { type: 'boolean', short: 'j' },
     'all-events': { type: 'boolean' }, 'max-ms': { type: 'string' },
+    'max-task-delta-ms': { type: 'string' },
     'max-growth': { type: 'string' }, strict: { type: 'boolean' },
     help: { type: 'boolean', short: 'h' }
   }});
@@ -45,13 +47,15 @@ function execute(args) {
   const duration = budget(values['max-ms'], 'max-ms');
   const growth = budget(values['max-growth'], 'max-growth');
   if (growth >= 0 && !hasBase) throw new Error('--max-growth 需要 --baseline');
+  const taskDelta = budget(values['max-task-delta-ms'], 'max-task-delta-ms');
+  if (taskDelta >= 0 && !hasBase) throw new Error('--max-task-delta-ms 需要 --baseline');
   const load = (path, slot) => {
     const source = readFileSync(path === '-' ? 0 : path, 'utf8');
     return readResult(exports.load_trace(source, slot, Number(!!values['all-events'])));
   };
   const report = load(positionals[0], 0);
   if (hasBase) load(values.baseline, 1);
-  const { failures } = readResult(exports.gate(hasBase, duration, growth, Number(!!values.strict)));
+  const { failures } = readResult(exports.gate_with_tasks(hasBase, duration, growth, Number(!!values.strict), taskDelta));
   if (values.json) {
     const comparison = hasBase ? readResult(exports.diff()) : null;
     console.log(JSON.stringify({ report, comparison, failures }));
