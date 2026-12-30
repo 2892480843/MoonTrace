@@ -81,6 +81,7 @@ pub struct Report {
   tasks : Array[Task]
   threads : Array[Thread]
   activity : Array[Level]
+  concurrency_us : Array[Double]
   hotspots : Array[Hotspot]
   graph : @graph.Plan?
   warnings : Array[String]

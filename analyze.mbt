@@ -14,6 +14,7 @@ priv struct Utilization {
   busy : Double
   peak : Int
   levels : Array[Level]
+  distribution : Array[Double]
 }
 
 ///|
@@ -22,6 +23,7 @@ priv struct Utilization {
 fn sweep(points : Array[(Double, Int)], wall : Double) -> Utilization {
   points.sort()
   let levels : Array[Level] = []
+  let distribution = [0.0]
   let mut active = 0
   let mut peak = 0
   let mut last = 0.0
@@ -30,6 +32,10 @@ fn sweep(points : Array[(Double, Int)], wall : Double) -> Utilization {
   let mut i = 0
   while i < points.length() {
     let instant = points[i].0
+    if distribution.length() <= active {
+      distribution.resize(active + 1, 0.0)
+    }
+    distribution[active] += instant - last
     if active > 0 {
       busy += instant - last
       work += (instant - last) * active.to_double()
@@ -45,7 +51,9 @@ fn sweep(points : Array[(Double, Int)], wall : Double) -> Utilization {
     peak = peak.max(active)
     last = instant
   }
-  { work, busy: busy.min(wall), peak, levels, }
+  // Include the driver tail after the final worker has finished.
+  distribution[0] += (wall - last).max(0.0)
+  { work, busy: busy.min(wall), peak, levels, distribution, }
 }
 
 ///|
@@ -270,6 +278,7 @@ pub fn analyze(
     threads,
     graph,
     activity: usage.levels,
+    concurrency_us: usage.distribution,
     hotspots: aggregate(tasks),
     warnings,
   })

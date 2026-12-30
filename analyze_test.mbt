@@ -125,3 +125,19 @@ test "zero self time in baseline has no percent" {
   assert_eq(diff.changes[0].before_us, 0.0)
   assert_true(diff.changes[0].percent is None)
 }
+
+///|
+test "distribution includes driver setup, tail and adjacent worker transitions" {
+  guard @moontrace.analyze(build) is Ok(r) else { fail("bad trace") }
+  assert_true(r.concurrency_us == [2000.0, 5000.0, 3000.0])
+  assert_true(@moontrace.markdown(r, None).contains("| 1 | 5 | 50% |"))
+}
+
+///|
+test "simultaneous workers can skip intermediate levels" {
+  let source =
+    #|[{"name":"a","ph":"X","ts":5,"dur":0.5,"tid":1},
+    #| {"name":"b","ph":"X","ts":5,"dur":0.5,"tid":2}]
+  guard @moontrace.analyze(source) is Ok(r) else { fail("bad trace") }
+  assert_true(r.concurrency_us == [0.0, 0.0, 0.5])
+}

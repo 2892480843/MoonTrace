@@ -29,9 +29,11 @@ test "union, concurrency and self time match discrete occupancy for 128 traces" 
     let mut busy = 0
     let mut work = 0
     let mut peak = 0
+    let reference = Array::make(4, 0.0)
     for tick in cells {
       let n = tick.filter(v => v).length()
       if n > 0 {
+        reference[n] += 1.0
         busy += 1
       }
       work += n
@@ -40,6 +42,11 @@ test "union, concurrency and self time match discrete occupancy for 128 traces" 
     let sum = report.tasks.fold(init=0.0, (total, task) => total + task.self_us)
     assert_eq(report.summary.busy_us, busy.to_double())
     assert_eq(report.summary.work_us, work.to_double())
+    reference[0] = report.summary.wall_us - busy.to_double()
+    assert_eq(report.concurrency_us.length(), peak + 1)
+    for n, us in report.concurrency_us {
+      assert_eq(us, reference[n])
+    }
     assert_eq(report.summary.peak, peak)
     assert_eq(sum, work.to_double())
   }

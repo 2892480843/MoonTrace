@@ -40,6 +40,17 @@ pub fn markdown(report : Report, comparison : Comparison?) -> String {
   for warning in report.warnings {
     lines.push("> ⚠ " + plain(warning))
   }
+  lines.push("")
+  lines.push("## 并行度分布")
+  lines.push("")
+  lines.push("| 活跃线程数 | 持续时间 ms | 占总耗时 |")
+  lines.push("| ---: | ---: | ---: |")
+  for n, us in report.concurrency_us {
+    if us > 0.0 {
+      let share = (us / s.wall_us * 10000.0).round() / 100.0
+      lines.push("| \{n} | \{millis(us)} | \{share}% |")
+    }
+  }
   if comparison is Some(c) {
     let growth = (c.growth * 100.0).round() / 100.0
     lines.push("")
